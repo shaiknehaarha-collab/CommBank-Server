@@ -29,4 +29,6 @@ public class GoalsService : IGoalsService
 
     public async Task RemoveAsync(string id) =>
         await _goalsCollection.DeleteOneAsync(x => x.Id == id);
+        public async Task UpdateIconAsync(string id, UpdatedIcon updatedIcon) =>
+    await _goalsCollection.UpdateOneAsync(x => x.Id == id, Builders<Goal>.Update.Set(x => x.Icon, updatedIcon.Icon));
 }
