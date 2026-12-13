@@ -98,5 +98,19 @@ public class GoalController : ControllerBase
         await _goalsService.RemoveAsync(id);
 
         return NoContent();
+        [HttpPut("UpdateIcon/{id:length(24)}")]
+    public async Task<IActionResult> UpdateIcon(string id, UpdatedIcon updatedIcon)
+    {
+        var goal = await _goalsService.GetAsync(id);
+
+        if (goal is null)
+        {
+            return NotFound();
+        }
+
+        await _goalsService.UpdateIconAsync(id, updatedIcon);
+
+        return NoContent();
+    }
     }
 }
